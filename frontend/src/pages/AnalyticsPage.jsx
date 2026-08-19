@@ -53,7 +53,7 @@ export default function AnalyticsPage() {
             onChange={e => setSelectedMonth(parseInt(e.target.value))}
             style={{ width: 'auto' }}
           >
-            {[5,6,7,8].map(m => (
+            {[5, 6, 7, 8].map(m => (
               <option key={m} value={m}>
                 {new Date(2025, m - 1).toLocaleString('default', { month: 'long' })} 2025
               </option>

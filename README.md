@@ -177,3 +177,4 @@ smart-budget-tracker/
 ## 👨‍💻 Author
 
 Built as a full-stack portfolio project demonstrating Spring Boot REST APIs, React.js, JWT authentication, and MySQL database design.
+"# smart-budget-trackers" 
