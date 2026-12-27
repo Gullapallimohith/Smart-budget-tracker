@@ -92,10 +92,9 @@ function Show-SyncStatus {
         Write-Output "Process    : STOPPED"
     }
 
-    $taskInfo = schtasks.exe /Query /TN $TaskName /FO LIST 2>&1
-    if ($LASTEXITCODE -eq 0) {
-        $statusLine = ($taskInfo | Where-Object { $_ -match '^Status:' } | Select-Object -First 1)
-        Write-Output "Startup    : REGISTERED ($TaskName) [$($statusLine -replace '\s+', ' ')]"
+    $taskObj = Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
+    if ($taskObj) {
+        Write-Output "Startup    : REGISTERED ($TaskName) [$($taskObj.State)]"
     } else {
         Write-Output "Startup    : NOT REGISTERED"
     }
