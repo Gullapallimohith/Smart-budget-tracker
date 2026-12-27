@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
     [int]$DebounceSeconds = 60,
     [int]$RetryIntervalSeconds = 30,
