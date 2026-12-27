@@ -1,17 +1,123 @@
-# Frontend
+# ==============================================================================
+# Smart Budget Tracker — Git Ignore Configuration
+# ==============================================================================
+
+# ── Environment & Secrets ──────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.env
+*.env.local
+secrets.*
+*secret*.json
+*secret*.yml
+*secret*.yaml
+*secret*.properties
+*credentials*
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.cer
+*.token
+.npmrc
+.netrc
+.pypirc
+backend/src/main/resources/application-local.properties
+backend/src/main/resources/application-prod.properties
+backend/src/main/resources/application-secret.properties
+backend/src/main/resources/application-*.yml
+
+# ── Sensitive Database & Financial Data Files ─────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+*.mv.db
+*.trace.db
+*.h2.db
+*.sql.bak
+dump.sql
+*.csv
+*.xlsx
+*.xls
+*.ofx
+*.qif
+*.qfx
+*bank*.*
+*statement*.*
+*financial*record*.*
+*personal*finance*.*
+private-data/
+exports/
+
+# ── Frontend (React / Vite / Node.js) ─────────────────────────────────────────
+node_modules/
 frontend/node_modules/
+dist/
+dist-ssr/
 frontend/dist/
+frontend/dist-ssr/
+*.local
+.eslintcache
 frontend/.eslintcache
+.oxlintcache
+.vite/
 
-# Backend
+# ── Backend (Spring Boot / Maven / Java) ──────────────────────────────────────
 backend/target/
+target/
 *.class
+*.jar
+*.war
+*.ear
+!.mvn/wrapper/maven-wrapper.jar
+!backend/.mvn/wrapper/maven-wrapper.jar
+hs_err_pid*
+replay_pid*
 
-# IDE
+# ── Python / Virtual Environments (if used locally) ───────────────────────────
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+
+# ── Local Logs, Caches & Temporary Files ──────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.cache/
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+.sync-state/
+scripts/logs/
+scripts/*.log
+scripts/*.pid
+scripts/*.lock
+scripts/*.state.json
+
+# ── IDE & OS Files ────────────────────────────────────────────────────────────
 .vscode/
 .idea/
 *.iml
-
-# OS
+*.ipr
+*.iws
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
 .DS_Store
 Thumbs.db
+desktop.ini
