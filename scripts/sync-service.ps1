@@ -158,8 +158,8 @@ function Show-SyncStatus {
 }
 
 function Install-StartupTask {
-    $cmd = "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$AutoSyncScript`" -DebounceSeconds $DebounceSeconds"
-    $action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$AutoSyncScript`" -DebounceSeconds $DebounceSeconds" -WorkingDirectory $RepoRoot
+    $vbsLauncher = Join-Path $PSScriptRoot "run-hidden.vbs"
+    $action = New-ScheduledTaskAction -Execute "wscript.exe" -Argument "//B //Nologo `"$vbsLauncher`"" -WorkingDirectory $RepoRoot
     $trigger = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
     $settings = New-ScheduledTaskSettingsSet `
         -AllowStartIfOnBatteries `
