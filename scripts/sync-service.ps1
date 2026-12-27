@@ -40,6 +40,22 @@ function Start-SyncService {
         Remove-Item $StopSignalFile -Force -ErrorAction SilentlyContinue
     }
 
+    $taskObj = Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
+    if ($taskObj -and $DebounceSeconds -eq 60) {
+        Start-ScheduledTask -TaskName $TaskName
+        for ($i = 0; $i -lt 10; $i++) {
+            Start-Sleep -Milliseconds 500
+            $running = @(Get-RunningSyncProcesses)
+            if ($running.Count -gt 0) { break }
+        }
+        $running = @(Get-RunningSyncProcesses)
+        if ($running.Count -gt 0) {
+            $pids = ($running | ForEach-Object { $_.ProcessId }) -join ", "
+            Write-Output "Auto-sync service started via Task Scheduler '$TaskName' (PID: $pids, Debounce: ${DebounceSeconds}s)."
+            return
+        }
+    }
+
     $argList = @(
         "-NoProfile",
         "-ExecutionPolicy", "Bypass",
@@ -60,7 +76,8 @@ function Start-SyncService {
 
 function Stop-SyncService {
     $running = @(Get-RunningSyncProcesses)
-    if ($running.Count -eq 0) {
+    $taskObj = Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
+    if ($running.Count -eq 0 -and (-not $taskObj -or $taskObj.State -ne "Running")) {
         if (Test-Path $PidFile) { Remove-Item $PidFile -Force -ErrorAction SilentlyContinue }
         Write-Output "Auto-sync service is not running."
         return
@@ -72,6 +89,9 @@ function Stop-SyncService {
         if (@(Get-RunningSyncProcesses).Count -eq 0) { break }
     }
 
+    if ($taskObj -and $taskObj.State -eq "Running") {
+        Stop-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
+    }
     $remaining = @(Get-RunningSyncProcesses)
     foreach ($p in $remaining) {
         Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue

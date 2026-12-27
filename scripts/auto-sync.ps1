@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [int]$DebounceSeconds = 60,
     [int]$RetryIntervalSeconds = 30,
@@ -82,7 +82,7 @@ Resolution:
 - Once resolved, clear or delete this alert (or save an updated file) and restart/verify via:
   powershell -ExecutionPolicy Bypass -File scripts\sync-service.ps1 status
 "@
-    Set-Content -LiteralPath $AlertFile -Value $content -Encoding UTF8
+    [System.IO.File]::WriteAllText($AlertFile, $content, [System.Text.UTF8Encoding]::new($false))
     Show-DesktopAlert -Title "Smart Budget Tracker Sync Alert ($Kind)" -Message $Message
 }
 
@@ -114,7 +114,7 @@ $script:State = [ordered]@{
 function Save-Status {
     $script:State.lastHeartbeat = (Get-Date).ToString("o")
     try {
-        ($script:State | ConvertTo-Json -Depth 4) | Set-Content -LiteralPath $StatusFile -Encoding UTF8
+        [System.IO.File]::WriteAllText($StatusFile, ($script:State | ConvertTo-Json -Depth 4), [System.Text.UTF8Encoding]::new($false))
     } catch {}
 }
 
@@ -256,7 +256,7 @@ function Invoke-SyncCycle {
 
                 $commitMsg = Get-CommitMessageFromStaged
                 $msgFile = Join-Path $LogDir "commit-msg.tmp"
-                Set-Content -LiteralPath $msgFile -Value $commitMsg -Encoding UTF8
+                [System.IO.File]::WriteAllText($msgFile, $commitMsg, [System.Text.UTF8Encoding]::new($false))
                 $commitOut = git commit -F $msgFile 2>&1 | Out-String
                 Remove-Item $msgFile -Force -ErrorAction SilentlyContinue
 
